@@ -1,5 +1,7 @@
-// One product card. "product" is passed in from App.jsx (that's called a prop)
-function ProductCard({ product }) {
+import { formatMoney } from "../utils/money.js";
+
+// One product card. "product" and "onAdd" are passed in from App.jsx (props)
+function ProductCard({ product, onAdd }) {
   const soldOut = product.stock === 0;
 
   return (
@@ -11,12 +13,13 @@ function ProductCard({ product }) {
       </h2>
       <p className="card-description">{product.description}</p>
       <p className="card-price" data-testid="product-price">
-        ${product.price.toFixed(2)}
+        {formatMoney(product.price)}
       </p>
       <button
         className="card-button"
         data-testid="add-to-cart"
         disabled={soldOut}
+        onClick={() => onAdd(product)}
       >
         {soldOut ? "Sold Out" : "Add to Cart"}
       </button>
