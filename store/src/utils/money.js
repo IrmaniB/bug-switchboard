@@ -21,8 +21,8 @@ export function getSubtotal(cartItems) {
   return roundMoney(total);
 }
 
-export function getTax(subtotal) {
-  return roundMoney(subtotal * TAX_RATE);
+export function getTax(amount) {
+  return roundMoney(amount * TAX_RATE);
 }
 
 export function getTotal(subtotal, tax) {
@@ -32,4 +32,23 @@ export function getTotal(subtotal, tax) {
 // How many items total (2 candles + 1 gloss = 3)
 export function getItemCount(cartItems) {
   return cartItems.reduce((count, item) => count + item.quantity, 0);
+}
+
+// How much the discount code takes off (never more than the subtotal)
+export function getDiscountAmount(subtotal, discount) {
+  if (!discount) return 0;
+  const amount =
+    discount.type === "percent" ? subtotal * discount.value : discount.value;
+  return roundMoney(Math.min(amount, subtotal));
+}
+
+// The whole receipt in one place: subtotal → discount → tax → total
+export function getOrderSummary(cartItems, discount) {
+  const subtotal = getSubtotal(cartItems);
+  const discountAmount = getDiscountAmount(subtotal, discount);
+  const afterDiscount = roundMoney(subtotal - discountAmount);
+  const tax = getTax(afterDiscount); // tax is charged AFTER the discount
+  const total = getTotal(afterDiscount, tax);
+
+  return { subtotal, discountAmount, afterDiscount, tax, total };
 }

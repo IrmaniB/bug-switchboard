@@ -1,16 +1,18 @@
-import {
-  formatMoney,
-  getSubtotal,
-  getTax,
-  getTotal,
-  TAX_RATE,
-} from "../utils/money.js";
+import { formatMoney } from "../utils/money.js";
+import OrderSummary from "./OrderSummary.jsx";
+import DiscountForm from "./DiscountForm.jsx";
 
-function Cart({ cartItems, onIncrease, onDecrease, onRemove }) {
-  const subtotal = getSubtotal(cartItems);
-  const tax = getTax(subtotal);
-  const total = getTotal(subtotal, tax);
-
+function Cart({
+  cartItems,
+  summary,
+  discount,
+  onIncrease,
+  onDecrease,
+  onRemove,
+  onApplyDiscount,
+  onRemoveDiscount,
+  onCheckout,
+}) {
   return (
     <aside className="cart" data-testid="cart">
       <h2 className="cart-title">Your Cart 🛍️</h2>
@@ -67,20 +69,20 @@ function Cart({ cartItems, onIncrease, onDecrease, onRemove }) {
             ))}
           </ul>
 
-          <div className="cart-summary">
-            <p>
-              <span>Subtotal</span>
-              <span data-testid="cart-subtotal">{formatMoney(subtotal)}</span>
-            </p>
-            <p>
-              <span>Tax ({(TAX_RATE * 100).toFixed(2)}%)</span>
-              <span data-testid="cart-tax">{formatMoney(tax)}</span>
-            </p>
-            <p className="cart-total">
-              <span>Total</span>
-              <span data-testid="cart-total">{formatMoney(total)}</span>
-            </p>
-          </div>
+          <DiscountForm
+            appliedDiscount={discount}
+            onApply={onApplyDiscount}
+            onRemove={onRemoveDiscount}
+          />
+          <OrderSummary summary={summary} discount={discount} />
+
+          <button
+            className="card-button checkout-button"
+            data-testid="checkout-button"
+            onClick={onCheckout}
+          >
+            Checkout →
+          </button>
         </>
       )}
     </aside>

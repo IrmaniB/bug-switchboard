@@ -3,22 +3,26 @@ import products from "./data/products.js";
 import ProductCard from "./components/ProductCard.jsx";
 import Cart from "./components/Cart.jsx";
 import Toolbar from "./components/Toolbar.jsx";
-import { getItemCount } from "./utils/money.js";
+import CheckoutForm from "./components/CheckoutForm.jsx";
+import OrderConfirmation from "./components/OrderConfirmation.jsx";
+import { getItemCount, getOrderSummary } from "./utils/money.js";
 import { getVisibleProducts } from "./utils/catalog.js";
 import { loadCart, saveCart } from "./utils/storage.js";
 
 function App() {
-  // The cart's memory. Now it starts with whatever was saved last time
   const [cartItems, setCartItems] = useState(() => loadCart());
   const [searchText, setSearchText] = useState("");
   const [sortBy, setSortBy] = useState("featured");
+  const [discount, setDiscount] = useState(null); // the applied code, or null
+  const [step, setStep] = useState("cart"); // 'cart' → 'checkout' → 'done'
+  const [lastOrder, setLastOrder] = useState(null);
 
-  // Every time the cart changes, save it
   useEffect(() => {
     saveCart(cartItems);
   }, [cartItems]);
 
   const visibleProducts = getVisibleProducts(products, searchText, sortBy);
+  const summary = getOrderSummary(cartItems, discount);
 
   function addToCart(product) {
     const existing = cartItems.find((item) => item.id === product.id);
@@ -35,6 +39,7 @@ function App() {
     } else {
       setCartItems([...cartItems, { ...product, quantity: 1 }]);
     }
+    setStep("cart"); // adding something always shows the cart
   }
 
   function increaseQty(id) {
@@ -59,6 +64,49 @@ function App() {
 
   function removeFromCart(id) {
     setCartItems(cartItems.filter((item) => item.id !== id));
+  }
+
+  function placeOrder({ name, email }) {
+    setLastOrder({
+      name,
+      email,
+      total: summary.total,
+      number: `PC-${Math.floor(1000 + Math.random() * 9000)}`, // like PC-4821
+    });
+    setCartItems([]); // empty the cart
+    setDiscount(null); // codes are one per order
+    setStep("done");
+  }
+
+  // Decide what shows on the right side
+  let sidePanel;
+  if (step === "checkout" && cartItems.length > 0) {
+    sidePanel = (
+      <CheckoutForm
+        summary={summary}
+        discount={discount}
+        onBack={() => setStep("cart")}
+        onPlaceOrder={placeOrder}
+      />
+    );
+  } else if (step === "done" && lastOrder) {
+    sidePanel = (
+      <OrderConfirmation order={lastOrder} onDone={() => setStep("cart")} />
+    );
+  } else {
+    sidePanel = (
+      <Cart
+        cartItems={cartItems}
+        summary={summary}
+        discount={discount}
+        onIncrease={increaseQty}
+        onDecrease={decreaseQty}
+        onRemove={removeFromCart}
+        onApplyDiscount={setDiscount}
+        onRemoveDiscount={() => setDiscount(null)}
+        onCheckout={() => setStep("checkout")}
+      />
+    );
   }
 
   return (
@@ -101,12 +149,7 @@ function App() {
           )}
         </main>
 
-        <Cart
-          cartItems={cartItems}
-          onIncrease={increaseQty}
-          onDecrease={decreaseQty}
-          onRemove={removeFromCart}
-        />
+        {sidePanel}
       </div>
     </div>
   );

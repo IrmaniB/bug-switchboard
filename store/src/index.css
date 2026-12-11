@@ -131,6 +131,7 @@ body {
 /* =========================================================
    CART (added in Phase 1, Part 2)
    ========================================================= */
+
 .app {
   max-width: 1300px;
 }
@@ -291,6 +292,7 @@ body {
 /* =========================================================
    TOOLBAR: SEARCH + SORT (added in Phase 1, Part 3)
    ========================================================= */
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -345,4 +347,137 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 16px;
+}
+
+/* =========================================================
+   CHECKOUT + DISCOUNTS (added in Phase 1, Part 4)
+   ========================================================= */
+
+.discount {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.discount-form {
+  display: flex;
+  gap: 8px;
+}
+
+.discount-input,
+.field {
+  background: var(--black);
+  color: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: var(--body-font);
+  font-size: 0.85rem;
+}
+
+.discount-input {
+  flex-grow: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.discount-input:focus,
+.field:focus {
+  outline: none;
+  border-color: var(--dusty);
+}
+
+.small-button {
+  background: var(--plum);
+  color: var(--cream);
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: var(--body-font);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.small-button:hover {
+  background: var(--dusty);
+  color: var(--black);
+}
+
+.discount-message {
+  font-size: 0.8rem;
+  color: var(--blush);
+}
+
+.discount-applied {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: var(--plum);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cart-summary .discount-line {
+  color: var(--dusty);
+}
+
+.checkout-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Checkout form */
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkout-form label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dusty);
+  margin-top: 8px;
+}
+
+.field[aria-invalid="true"] {
+  border-color: #ff8fa8;
+}
+
+.field-error {
+  color: #ff8fa8;
+  font-size: 0.75rem;
+}
+
+.back-button {
+  align-self: center;
+  margin-top: 10px;
+}
+
+/* Confirmation */
+.confirmation {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.confirmation-emoji {
+  font-size: 3rem;
+}
+
+.confirmation-number {
+  font-family: var(--heading-font);
+  font-size: 1.6rem;
+  color: var(--blush);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
 }
