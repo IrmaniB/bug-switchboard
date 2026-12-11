@@ -1,18 +1,29 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import products from "./data/products.js";
 import ProductCard from "./components/ProductCard.jsx";
 import Cart from "./components/Cart.jsx";
+import Toolbar from "./components/Toolbar.jsx";
 import { getItemCount } from "./utils/money.js";
+import { getVisibleProducts } from "./utils/catalog.js";
+import { loadCart, saveCart } from "./utils/storage.js";
 
 function App() {
-  // The cart's memory. It starts as an empty list: []
-  const [cartItems, setCartItems] = useState([]);
+  // The cart's memory. Now it starts with whatever was saved last time
+  const [cartItems, setCartItems] = useState(() => loadCart());
+  const [searchText, setSearchText] = useState("");
+  const [sortBy, setSortBy] = useState("featured");
+
+  // Every time the cart changes, save it
+  useEffect(() => {
+    saveCart(cartItems);
+  }, [cartItems]);
+
+  const visibleProducts = getVisibleProducts(products, searchText, sortBy);
 
   function addToCart(product) {
     const existing = cartItems.find((item) => item.id === product.id);
 
     if (existing) {
-      // Already in the cart? Add 1 more (but never more than we have in stock)
       if (existing.quantity >= product.stock) return;
       setCartItems(
         cartItems.map((item) =>
@@ -22,7 +33,6 @@ function App() {
         ),
       );
     } else {
-      // Not in the cart yet? Add it with a quantity of 1
       setCartItems([...cartItems, { ...product, quantity: 1 }]);
     }
   }
@@ -43,7 +53,7 @@ function App() {
         .map((item) =>
           item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
         )
-        .filter((item) => item.quantity > 0), // hits 0? remove it from the cart
+        .filter((item) => item.quantity > 0),
     );
   }
 
@@ -63,15 +73,32 @@ function App() {
 
       <div className="layout">
         <main>
-          <section className="product-grid" data-testid="product-grid">
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAdd={addToCart}
-              />
-            ))}
-          </section>
+          <Toolbar
+            searchText={searchText}
+            onSearchChange={setSearchText}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            resultCount={visibleProducts.length}
+          />
+
+          {visibleProducts.length === 0 ? (
+            <div className="no-results" data-testid="no-results">
+              <p>No matches for “{searchText}” 🥲</p>
+              <button className="card-button" onClick={() => setSearchText("")}>
+                Clear search
+              </button>
+            </div>
+          ) : (
+            <section className="product-grid" data-testid="product-grid">
+              {visibleProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onAdd={addToCart}
+                />
+              ))}
+            </section>
+          )}
         </main>
 
         <Cart

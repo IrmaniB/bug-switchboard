@@ -287,3 +287,62 @@ body {
   padding-top: 10px;
   margin-top: 4px;
 }
+
+/* =========================================================
+   TOOLBAR: SEARCH + SORT (added in Phase 1, Part 3)
+   ========================================================= */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-input,
+.sort-select {
+  background: var(--panel);
+  color: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-family: var(--body-font);
+  font-size: 0.9rem;
+}
+
+.search-input {
+  flex-grow: 1;
+  min-width: 220px;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.search-input:focus,
+.sort-select:focus {
+  outline: none;
+  border-color: var(--dusty);
+}
+
+.sort-select {
+  cursor: pointer;
+}
+
+.result-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.no-results {
+  background: var(--panel);
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
