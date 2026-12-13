@@ -1,6 +1,15 @@
 // Checks the checkout form. Returns an object of error messages (empty = all good).
+import { isBugOn } from "../bugs/bugs.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Is this a real-looking email?
+function isValidEmail(email) {
+  // 🐞 BUG: Fake Email only checks for an @ sign
+  if (isBugOn("fake-email")) return email.includes("@");
+
+  return EMAIL_PATTERN.test(email);
+}
 
 export function validateCheckout({ name, email }) {
   const errors = {};
@@ -11,7 +20,7 @@ export function validateCheckout({ name, email }) {
 
   if (email.trim() === "") {
     errors.email = "Please enter your email.";
-  } else if (!EMAIL_PATTERN.test(email.trim())) {
+  } else if (!isValidEmail(email.trim())) {
     errors.email =
       "That email doesn’t look right. Try something like you@example.com";
   }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { findDiscount } from "../utils/discounts.js";
+import { isBugOn } from "../bugs/bugs.js";
 
 function DiscountForm({ appliedDiscount, onApply, onRemove }) {
   const [codeText, setCodeText] = useState("");
@@ -9,9 +10,24 @@ function DiscountForm({ appliedDiscount, onApply, onRemove }) {
     event.preventDefault(); // stops the page from refreshing
     const discount = findDiscount(codeText);
 
+    const sameCodeAgain =
+      appliedDiscount && discount && appliedDiscount.code === discount.code;
+
     if (!discount) {
       setMessage("❌ That code isn’t valid.");
-    } else if (appliedDiscount && appliedDiscount.code === discount.code) {
+    } else if (sameCodeAgain && isBugOn("double-dipper")) {
+      // 🐞 BUG: Double Dipper stacks the same code on top of itself
+      const stacked = {
+        ...appliedDiscount,
+        value: appliedDiscount.value + discount.value,
+      };
+      stacked.label =
+        stacked.type === "percent"
+          ? `${Math.round(stacked.value * 100)}% off`
+          : `$${stacked.value} off`;
+      onApply(stacked);
+      setMessage(`✅ ${discount.code} applied: ${stacked.label}!`);
+    } else if (sameCodeAgain) {
       setMessage("🎟️ That code is already applied.");
     } else {
       onApply(discount);

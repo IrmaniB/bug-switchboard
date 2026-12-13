@@ -37,6 +37,9 @@ export function getTotal(subtotal, tax) {
 
 // How many items total (2 candles + 1 gloss = 3)
 export function getItemCount(cartItems) {
+  // 🐞 BUG: Lazy Badge counts products (2 candles + 1 gloss = 2 instead of 3)
+  if (isBugOn("lazy-badge")) return cartItems.length;
+
   return cartItems.reduce((count, item) => count + item.quantity, 0);
 }
 
@@ -53,7 +56,9 @@ export function getOrderSummary(cartItems, discount) {
   const subtotal = getSubtotal(cartItems);
   const discountAmount = getDiscountAmount(subtotal, discount);
   const afterDiscount = roundMoney(subtotal - discountAmount);
-  const tax = getTax(afterDiscount); // tax is charged AFTER the discount
+  // 🐞 BUG: Taxman charges tax on the full price, before the discount
+  const taxableAmount = isBugOn("taxman") ? subtotal : afterDiscount;
+  const tax = getTax(taxableAmount); // tax should be charged AFTER the discount
   const total = getTotal(afterDiscount, tax);
 
   return { subtotal, discountAmount, afterDiscount, tax, total };

@@ -1,8 +1,10 @@
 import { formatMoney } from "../utils/money.js";
+import { isBugOn } from "../bugs/bugs.js";
 
 // One product card. "product" and "onAdd" are passed in from App.jsx (props)
 function ProductCard({ product, onAdd }) {
-  const soldOut = product.stock === 0;
+  // 🐞 BUG: Ghost Stock pretends nothing is ever sold out
+  const soldOut = isBugOn("ghost-stock") ? false : product.stock === 0;
 
   return (
     <article className="card" data-testid="product-card">

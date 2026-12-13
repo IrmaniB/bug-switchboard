@@ -1,6 +1,7 @@
 import { formatMoney } from "../utils/money.js";
 import OrderSummary from "./OrderSummary.jsx";
 import DiscountForm from "./DiscountForm.jsx";
+import { isBugOn, getMaxQuantity } from "../bugs/bugs.js";
 
 function Cart({
   cartItems,
@@ -46,7 +47,7 @@ function Cart({
                     <button
                       data-testid="qty-increase"
                       onClick={() => onIncrease(item.id)}
-                      disabled={item.quantity >= item.stock}
+                      disabled={item.quantity >= getMaxQuantity(item)}
                       aria-label="Increase quantity"
                     >
                       +
@@ -76,8 +77,13 @@ function Cart({
           />
           <OrderSummary summary={summary} discount={discount} />
 
+          {/* 🐞 BUG: Vanishing Button hides Checkout on small screens */}
           <button
-            className="card-button checkout-button"
+            className={
+              isBugOn("vanishing-button")
+                ? "card-button checkout-button hide-on-mobile"
+                : "card-button checkout-button"
+            }
             data-testid="checkout-button"
             onClick={onCheckout}
           >

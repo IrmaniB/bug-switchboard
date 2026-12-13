@@ -636,3 +636,14 @@ body {
   width: 100%;
   margin-top: 14px;
 }
+
+/* =========================================================
+   BUG HELPERS (added in Phase 2, Part 2)
+   ========================================================= */
+
+/* 🐞 Used by the Vanishing Button bug: hides things on small screens */
+@media (max-width: 900px) {
+  .hide-on-mobile {
+    display: none;
+  }
+}

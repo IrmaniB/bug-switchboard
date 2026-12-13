@@ -1,8 +1,11 @@
 // Saves the cart in the browser's localStorage so it survives a refresh.
+import { isBugOn } from "../bugs/bugs.js";
 
 const CART_KEY = "plum-cart";
 
 export function loadCart() {
+  // 🐞 BUG: Amnesia Cart forgets to read what was saved
+  if (isBugOn("amnesia-cart")) return [];
   try {
     const saved = localStorage.getItem(CART_KEY);
     return saved ? JSON.parse(saved) : [];

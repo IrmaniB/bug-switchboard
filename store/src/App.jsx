@@ -9,6 +9,7 @@ import { getItemCount, getOrderSummary } from "./utils/money.js";
 import { getVisibleProducts } from "./utils/catalog.js";
 import { loadCart, saveCart } from "./utils/storage.js";
 import Switchboard from "./components/Switchboard.jsx";
+import { isBugOn, getMaxQuantity } from "./bugs/bugs.js";
 
 function App() {
   const [cartItems, setCartItems] = useState(() => loadCart());
@@ -29,7 +30,7 @@ function App() {
     const existing = cartItems.find((item) => item.id === product.id);
 
     if (existing) {
-      if (existing.quantity >= product.stock) return;
+      if (existing.quantity >= getMaxQuantity(product)) return;
       setCartItems(
         cartItems.map((item) =>
           item.id === product.id
@@ -46,7 +47,7 @@ function App() {
   function increaseQty(id) {
     setCartItems(
       cartItems.map((item) =>
-        item.id === id && item.quantity < item.stock
+        item.id === id && item.quantity < getMaxQuantity(item)
           ? { ...item, quantity: item.quantity + 1 }
           : item,
       ),
@@ -54,13 +55,17 @@ function App() {
   }
 
   function decreaseQty(id) {
-    setCartItems(
-      cartItems
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
-        )
-        .filter((item) => item.quantity > 0),
+    const updated = cartItems.map((item) =>
+      item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
     );
+
+    // 🐞 BUG: Negative Shopper forgets to remove items that hit 0
+    if (isBugOn("negative-shopper")) {
+      setCartItems(updated);
+      return;
+    }
+
+    setCartItems(updated.filter((item) => item.quantity > 0)); // hits 0? remove it
   }
 
   function removeFromCart(id) {
