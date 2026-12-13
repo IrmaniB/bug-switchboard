@@ -1,4 +1,5 @@
 // All the cart math lives here, in one place.
+import { isBugOn } from "../bugs/bugs.js";
 
 export const TAX_RATE = 0.0825; // 8.25% sales tax
 
@@ -26,7 +27,12 @@ export function getTax(amount) {
 }
 
 export function getTotal(subtotal, tax) {
-  return roundMoney(subtotal + tax);
+  const total = roundMoney(subtotal + tax);
+
+  // 🐞 BUG: Penny Thief steals one cent from every total
+  if (isBugOn("penny-thief")) return roundMoney(total - 0.01);
+
+  return total;
 }
 
 // How many items total (2 candles + 1 gloss = 3)

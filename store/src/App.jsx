@@ -8,6 +8,7 @@ import OrderConfirmation from "./components/OrderConfirmation.jsx";
 import { getItemCount, getOrderSummary } from "./utils/money.js";
 import { getVisibleProducts } from "./utils/catalog.js";
 import { loadCart, saveCart } from "./utils/storage.js";
+import Switchboard from "./components/Switchboard.jsx";
 
 function App() {
   const [cartItems, setCartItems] = useState(() => loadCart());
@@ -151,6 +152,8 @@ function App() {
 
         {sidePanel}
       </div>
+
+      <Switchboard />
     </div>
   );
 }
