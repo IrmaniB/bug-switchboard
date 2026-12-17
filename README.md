@@ -10,6 +10,8 @@ Most test portfolios say _"I wrote tests."_ This one asks a harder question: **d
 
 **Plum & Co.** is a small online boutique built in React. A hidden **Bug Switchboard** can plant 12 realistic bugs, one switch at a time. My Playwright + TypeScript test suite has to catch every one, and a Python script will flip each switch, run the tests, and score the results.
 
+![Plum & Co. store with Bug Switchboard panel open](assets/switchboard-preview.png)
+
 ## 🧪 QA Concepts Demonstrated
 
 - Mutation-style test validation
