@@ -12,12 +12,6 @@ Most test portfolios say _"I wrote tests."_ This one asks a harder question: **d
 
 ![Plum & Co. store with Bug Switchboard panel open](assets/switchboard-preview.png)
 
-## 🧪 QA Concepts Demonstrated
-
-- Mutation-style test validation
-- Boundary-value & negative testing
-- State persistence & responsive viewport checks
-
 ## 🛠️ Tech Stack
 
 | Part      | Tech                                    |
