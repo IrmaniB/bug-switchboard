@@ -1,0 +1,23 @@
+{
+  "name": "bug-switchboard",
+  "version": "1.0.0",
+  "description": "> A React mini-store with a secret control panel that **plants bugs on purpose**, so I can prove my automated tests actually catch them.",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IrmaniB/bug-switchboard.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/IrmaniB/bug-switchboard/issues"
+  },
+  "homepage": "https://github.com/IrmaniB/bug-switchboard#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
